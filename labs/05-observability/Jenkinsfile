@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+        timeout(time: 15, unit: 'MINUTES')
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+            }
+        }
+        stage('Build and validate monitoring') {
+            steps {
+                dir('labs/05-observability') {
+                    sh '''
+                        set -eu
+                        project="jenkins-obs-$(printf %s "$BUILD_TAG" | sha256sum | cut -c1-16)"
+                        compose() { docker compose -p "$project" -f compose.yml "$@"; }
+                        trap 'compose down --volumes --remove-orphans' EXIT
+                        compose config --quiet
+                        compose run --rm --no-deps --entrypoint /bin/promtool prometheus check config /etc/prometheus/prometheus.yml
+                        compose run --rm --no-deps --entrypoint /bin/amtool alertmanager check-config /etc/alertmanager/alertmanager.yml
+                        compose up -d --build
+                        if ! compose exec -T app python smoke.py; then
+                            compose logs --tail 80
+                            exit 1
+                        fi
+                    '''
+                }
+            }
+        }
+    }
+}

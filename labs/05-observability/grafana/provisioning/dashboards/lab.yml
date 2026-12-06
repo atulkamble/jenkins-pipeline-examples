@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Jenkins labs
+    folder: Jenkins Labs
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
