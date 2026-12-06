@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+        stage('Build and test') {
+            steps {
+                dir('labs/03-java-maven') {
+                    sh 'mvn -B clean verify'
+                    sh 'java -jar target/hello-1.0.0.jar'
+                    archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                }
+            }
+        }
+    }
+    post {
+        always {
+            junit testResults: 'labs/03-java-maven/target/surefire-reports/*.xml', allowEmptyResults: true
+        }
+    }
+}

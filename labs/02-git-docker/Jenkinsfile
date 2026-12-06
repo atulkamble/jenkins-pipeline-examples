@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+        stage('Build and smoke test') {
+            steps {
+                dir('labs/02-git-docker') {
+                    sh '''
+                        set -eu
+                        image="jenkins-git-docker:$(git rev-parse HEAD)"
+                        docker build -t "$image" .
+                        test "$(docker run --rm "$image")" = "Hello from Jenkins and Docker"
+                        echo "Container smoke test passed"
+                    '''
+                }
+            }
+        }
+    }
+}

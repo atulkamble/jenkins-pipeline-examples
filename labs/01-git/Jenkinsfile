@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+        stage('Verify checkout') {
+            steps {
+                sh 'git status --short && cat labs/01-git/message.txt'
+            }
+        }
+    }
+}

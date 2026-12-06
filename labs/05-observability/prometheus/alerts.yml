@@ -1,0 +1,17 @@
+groups:
+  - name: demo-app
+    rules:
+      - alert: DemoAppDown
+        expr: up{job="demo-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: Prometheus cannot scrape the demo app
+      - alert: DemoAppErrors
+        expr: increase(lab_http_requests_total{job="demo-app",status="500"}[1m]) > 0
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: The demo app returned HTTP 500
