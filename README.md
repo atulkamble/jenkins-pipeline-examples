@@ -4,17 +4,17 @@ Five hands-on labs for a Linux Jenkins agent. Run them in order, from checking o
 
 | Level | Lab | What a successful run shows |
 | --- | --- | --- |
-| Basic | [01 · Git](labs/01-git/Jenkinsfile) | Git commit SHA and a message read from the checked-out repository |
-| Basic | [02 · Git + Docker](labs/02-git-docker/Jenkinsfile) | An image tagged with the Git SHA and a passing container smoke test |
-| Intermediate | [03 · Java + Maven](labs/03-java-maven/Jenkinsfile) | JUnit results, a runnable JAR, and an archived build artifact |
-| Intermediate | [04 · SonarQube](labs/04-sonarqube/Jenkinsfile) | Java analysis with JaCoCo coverage and a passing SonarQube quality gate |
-| Advanced | [05 · Observability](labs/05-observability/Jenkinsfile) | Application health, Prometheus scraping, Grafana health, and a firing alert received by Alertmanager |
+| Basic | [01 · Git](labs/01-git/README.md) | Git commit SHA and a message read from the checked-out repository |
+| Basic | [02 · Git + Docker](labs/02-git-docker/README.md) | An image tagged with the Git SHA and a passing container smoke test |
+| Intermediate | [03 · Java + Maven](labs/03-java-maven/README.md) | JUnit results, a runnable JAR, and an archived build artifact |
+| Intermediate | [04 · SonarQube](labs/04-sonarqube/README.md) | Java analysis with JaCoCo coverage and a passing SonarQube quality gate |
+| Advanced | [05 · Observability](labs/05-observability/README.md) | Application health, Prometheus scraping, Grafana health, and a firing alert received by Alertmanager |
 
 ## Set up the Jenkins jobs
 
 1. Use a Linux build agent with Git and a POSIX shell. Install the Pipeline, Git, and JUnit Jenkins plugins. For labs 02 and 05, install Docker and verify the agent account can run `docker info`. Lab 05 also needs Docker Compose v2 and `sha256sum`. Use a dedicated lab agent and run trusted branch code on Docker-enabled agents.
 2. For labs 03 and 04, install JDK 17 or newer and Maven 3.9.x on the agent. Run `java -version` and `mvn -version` as the agent account. Allow access to Maven Central or configure a Maven mirror.
-3. Create one Jenkins **Pipeline** job per lab. Under **Pipeline**, select **Pipeline script from SCM**, then **Git**. Enter `https://github.com/atulkamble/jenkins-pipeline-examples.git`, set the branch to `*/main`, and use the matching path from the table. For example, lab 01 uses `labs/01-git/Jenkinsfile`. To test changes before they land on main, set the job's branch to the branch containing them.
+3. Create one Jenkins **Pipeline** job per lab. Under **Pipeline**, select **Pipeline script from SCM**, then **Git**. Enter `https://github.com/atulkamble/jenkins-pipeline-examples.git`, set the branch to `*/main`, and use the script path in the lab guide. For example, lab 01 uses `labs/01-git/Jenkinsfile`. To test changes before they land on main, set the job's branch to the branch containing them.
 4. Select **Build Now**. Check **Console Output**, **Test Result**, or **Artifacts**, depending on the lab. In a multi-agent installation, restrict each job to agents with the tools it needs.
 
 ## 03 · Run Java and Maven locally
