@@ -1,25 +1,53 @@
-# Lab 01 · Git checkout
+sudo systemctl status jenkins 
+sudo systemctl start jenkins 
+sudo systemctl enable jenkins 
 
-**Goal.** Check out the revision associated with a Jenkins job and confirm which commit ran.
 
-## Prerequisites and job setup
+// Jenkins Pipeline with git
+0) fork repo https://github.com/atulkamble/mypipeline
+1) jenkins server - login - http://13.218.225.17:8080/
+2) create pipeline - mypipeline
+3) Description - my testing pipeline
+4) Pipeline from SCM - git 
+5) Repository URL - https://github.com/your-username/mypipeline
+6) Github >> Settings >> Developer Settings >> Personal Access Token >> Token (Classic) 
+atulkamble >> ghp_VHxQGdX1BEWzP0yomoJO7ZRAKYpBrK3AkSo
+7) Add Credentials >> add and select username and token
+NoteDown Token 
+8) branch - main 
+9) Select Jenkinsfile path - Jenkinsfile
+10) Build Now 
+11) #1 >> Console Output
+12) Check output
 
-Use a Linux Jenkins agent with Git and the Jenkins Pipeline and Git plugins. Create a Pipeline job using **Pipeline script from SCM**, select **Git**, and use the repository URL, branch `*/main`, and script path `labs/01-git/Jenkinsfile`. For a private fork, select a Jenkins SCM credential in the job.
 
-## Run and verify
 
-1. Select **Build Now**, then open **Console Output**.
-2. **Checkout** clears the current workspace, checks out `scm`, and prints the abbreviated commit SHA and subject. The Jenkinsfile disables the implicit workspace checkout so this explicit stage handles it.
-3. **Verify checkout** prints the working-tree status and reads `message.txt`. Expect `Git checkout completed.` and a successful build. An empty status output means the worktree is clean.
 
-To reproduce the Git checks from a local clone:
+// Jenkins Pipeline with git
+0) fork repo https://github.com/atulkamble/mypipeline
+1) jenkins server - login - http://13.218.225.17:8080/
+2) create pipeline - mypipeline
+3) Description - my testing pipeline
+4) Pipeline from SCM - git 
+5) Repository URL - https://github.com/your-username/mypipeline
+6) Github >> Settings >> Developer Settings >> Personal Access Token >> Token (Classic) 
+atulkamble >> ghp_VHxQGdX1BEWzP0yomoJO7ZRAKYpBrK3AkSo
+7) Add Credentials >> add and select username and token
+NoteDown Token 
+8) branch - main 
+9) Select Jenkinsfile path - Jenkinsfile
+10) Build Now 
+11) #1 >> Console Output
+12) Check output
 
-```bash
-git log -1 --oneline
-git status --short
-cat labs/01-git/message.txt
-```
 
-If Jenkins cannot load the script, check the configured branch and script path. If the checkout stage fails, check the agent's repository access and run `git --version` as the agent user.
 
-Next · [Git and Docker](../02-git-docker/README.md)
+
+
+
+
+
+
+
+
+
